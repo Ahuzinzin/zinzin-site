@@ -84,16 +84,16 @@ html,body{height:100%;background:#05040d;overflow:hidden;font-family:Rubik,syste
 #capBet{left:1500px;top:972px;font-size:20px}
 #betPill svg{width:26px}
 .rbtn{position:absolute;z-index:6;border-radius:50%;border:3px solid #3a2a6a;background:radial-gradient(circle at 40% 30%,#2c2457,#0d0a22);box-shadow:0 6px 18px rgba(0,0,0,.6);cursor:pointer;display:flex;align-items:center;justify-content:center}
-.rbtn svg{width:46%;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rbtn svg{width:44%;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .rbtn:active{transform:scale(.94)}
 .rbtn.on{border-color:var(--pink);box-shadow:0 0 22px rgba(255,46,138,.8)}
 #menuB{left:26px;top:976px;width:84px;height:84px}
 #soundB{left:124px;top:976px;width:84px;height:84px}
-#autoB{left:1640px;top:850px;width:96px;height:96px}
-#turboB{left:1640px;top:960px;width:96px;height:96px}
+#autoB{left:1606px;top:848px;width:92px;height:92px}
+#turboB{left:1606px;top:956px;width:92px;height:92px}
 #autoN{position:absolute;bottom:-4px;right:-4px;background:var(--pink);font-size:14px;font-weight:900;border-radius:10px;padding:1px 6px;display:none}
-#spinB{left:1748px;top:868px;width:180px;height:180px;border:6px solid #2a1a02;background:radial-gradient(circle at 38% 30%,#ffe27a,var(--gold) 55%,#c98a00);box-shadow:0 0 0 4px #ffcf4d55,0 10px 30px rgba(0,0,0,.7)}
-#spinB svg{width:62%;stroke:#1d1200;stroke-width:4}
+#spinB{left:1716px;top:870px;width:172px;height:172px;border:6px solid #2a1a02;background:radial-gradient(circle at 38% 30%,#ffe27a,var(--gold) 55%,#c98a00);box-shadow:0 0 0 4px #ffcf4d55,0 10px 30px rgba(0,0,0,.7)}
+#spinB svg{width:58%;stroke:#1d1200;stroke-width:2.2}
 #spinB.spinning svg{animation:rot .6s linear infinite}
 #spinB:disabled{filter:grayscale(.5) brightness(.75)}
 @keyframes rot{to{transform:rotate(360deg)}}
@@ -222,10 +222,10 @@ html,body{height:100%;background:#05040d;overflow:hidden;font-family:Rubik,syste
   <div class="cap" id="capBal">BALANCE</div><div class="pill" id="balPill">0</div>
   <div class="pill" id="msgPill">HOLD <em>&nbsp;SPACE&nbsp;</em> FOR TURBO SPINS</div>
   <div class="cap" id="capBet">BET</div>
-  <div class="pill" id="betPill"><span id="betV">1.00</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M5 15l7-7 7 7"/></svg></div>
+  <div class="pill" id="betPill"><span id="betV">1.00</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 15l7-7 7 7"/></svg></div>
   <button class="rbtn" id="menuB" aria-label="Paytable"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <button class="rbtn" id="soundB" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></svg></button>
-  <button class="rbtn" id="autoB" aria-label="Autoplay"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-3-6.2"/><path d="M20 4v5h-5"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span id="autoN"></span></button>
+  <button class="rbtn" id="autoB" aria-label="Autoplay"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-3-6.2"/><path d="M20 4v5h-5"/><path d="M10.5 9.5l4 2.5-4 2.5z" fill="#fff" stroke-width="1"/></svg><span id="autoN"></span></button>
   <button class="rbtn" id="turboB" aria-label="Turbo"><svg viewBox="0 0 24 24"><path d="M7 4l-3 8h5l-2 8 8-11h-5l3-5zM15 4l-2 5"/></svg></button>
   <button class="rbtn" id="spinB" aria-label="Spin"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 00-14.5-4.5M4 13a8 8 0 0014.5 4.5"/><path d="M5 3v4h4M19 21v-4h-4"/></svg></button>
   <div id="card"><div class="in" id="cardIn"></div></div>
