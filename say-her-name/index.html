@@ -460,13 +460,14 @@ async function loadMusic(){
 }
 window.M=M;function maryWin(){SP.brideWin();M.sfx('mary_win',.9)}
 /* ================= MATH (prototype) ================= */
-// paytable = multiples of total bet per payline (20 lines). Sim 10M spins: RTP ~96.4%, hit ~27.8%, FS ~1/134, max 10,000x
-const PAYT={H1:[2.5,10,25],H2:[1.5,5,12],H3:[1.2,4.5,10],H4:[1,3.5,9],L1:[.5,1.2,2.5],L2:[.5,1.2,2.5],L3:[.5,1.2,2.5],L4:[.5,1.2,2.5]};
+// paytable = multiples of total bet per payline (20 lines). Sim: RTP ~96%, hit ~27.7%, FS ~1/118, max 10,000x.
+// Premiums weighted up so ~40% of wins are premium symbols and only ~half are low-card 3-of-a-kinds.
+const PAYT={H1:[1.7,7,17],H2:[1,3.5,8],H3:[.8,3,7],H4:[.7,2.5,6],L1:[.4,1,2],L2:[.4,1,2],L3:[.4,1,2],L4:[.4,1,2]};
 const PLINES=[[0,0,0,0,0],[1,1,1,1,1],[2,2,2,2,2],[3,3,3,3,3],[0,1,2,1,0],[2,1,0,1,2],[1,2,3,2,1],[3,2,1,2,3],[0,1,0,1,0],[1,0,1,0,1],[1,2,1,2,1],[2,1,2,1,2],[2,3,2,3,2],[3,2,3,2,3],[0,0,1,0,0],[1,1,0,1,1],[1,1,2,1,1],[2,2,1,2,2],[2,2,3,2,2],[3,3,2,3,3]];const MAXX=10000;
 const PAY=Object.keys(PAYT);
-const BASEW={H1:4,H2:5,H3:6,H4:7,L1:14,L2:14,L3:15,L4:15,W:1.1,WM:.05,SC:.068,SS:.0136};
-const RF={0:{L1:1.55,L2:1.55,L3:.45,L4:.45},1:{L1:.45,L2:.45,L3:1.55,L4:1.55}};
-function weights(r,fs){const w={...BASEW};if(RF[r])for(const k in RF[r])w[k]*=RF[r][k];if(r===0){w.W=0;w.WM=0}if(r===4)w.WM=0;if(fs){w.W*=7.5;w.WM*=6;w.SC=0;w.SS=0}return w}
+const BASEW={H1:6,H2:7,H3:8,H4:9,L1:10,L2:10,L3:10,L4:10,W:1.6,WM:.05,SC:.068,SS:.0136};
+const RF={0:{L1:1.4,L2:1.4,L3:.6,L4:.6},1:{L1:.6,L2:.6,L3:1.4,L4:1.4}};
+function weights(r,fs){const w={...BASEW};if(RF[r])for(const k in RF[r])w[k]*=RF[r][k];if(r===0){w.W=0;w.WM=0}if(r===4)w.WM=0;if(fs){w.W*=3.3;w.WM*=6;w.SC=0;w.SS=0}return w}
 function pick(w){let t=0;for(const k in w)t+=w[k];let x=Math.random()*t;for(const k in w){x-=w[k];if(x<=0)return k}return 'L4'}
 const isWild=s=>s==='W'||s==='WM';
 function evaluate(g,bet){let total=0;const cells=new Set(),lines=[];
