@@ -560,9 +560,9 @@ footer{position:relative;overflow-x:clip;overflow-y:visible;background:var(--s1)
 <!-- HERO -->
 <section id="hero">
   <video class="hero-video active" id="hero-video-a" autoplay muted playsinline
-         poster="banner-circus-poster.jpg"
+         poster="banner-sayhername-poster.jpg"
          preload="auto">
-    <source src="banner-circus.mp4" type="video/mp4">
+    <source src="banner-sayhername.mp4" type="video/mp4">
   </video>
   <video class="hero-video" id="hero-video-b" muted playsinline preload="auto"></video>
   <script>
@@ -574,6 +574,7 @@ footer{position:relative;overflow-x:clip;overflow-y:visible;background:var(--s1)
     // started playing, so the visible video is never blank.
     // {src, max} — max caps how long the clip plays before crossfading (seconds)
     var vids=[
+      {src:'banner-sayhername.mp4'},
       {src:'banner-circus.mp4'},
       {src:'banner.mp4'},
       {src:'banner-joker.mp4'},
