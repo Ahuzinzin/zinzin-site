@@ -202,9 +202,16 @@ html,body{height:100%;background:#05040d;overflow:hidden;font-family:Rubik,syste
 .msg.mary .u{color:#ff3b62!important;text-shadow:0 0 10px rgba(255,31,75,.8)}
 .msg.mary .u:before{content:"STREAMER";font:800 12px 'Rubik',sans-serif;letter-spacing:1px;background:#ff1f4b;color:#fff;border-radius:6px;padding:2px 6px;margin-right:8px;vertical-align:3px}
 .msg.mary .t{color:#ffe1e8;font-style:italic}
+#stage{opacity:0;transition:opacity .4s}
+body.ready #stage{opacity:1}
+#boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#07030c;z-index:50;transition:opacity .4s;pointer-events:none}
+#boot i{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,46,138,.25);border-top-color:#ff2e8a;animation:bootSpin .8s linear infinite}
+#boot b{font:700 15px system-ui,sans-serif;letter-spacing:4px;color:#c98fb0}
+body.ready #boot{opacity:0}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
 </style>
 </head>
-<body>
+<body><div id="boot"><i></i><b>LOADING</b></div>
 <div id="wrap"><div id="stage">
   <div id="bg"></div><div id="vig"></div>
   <img id="frame" alt="">
@@ -343,7 +350,7 @@ const $=id=>document.getElementById(id);
 const stage=$('stage');
 $('bg').style.backgroundImage=`url(${A.BG})`;$('frame').src=A.FRAME;$('fsImg').src=A.BONUS;
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const v=`translate(-50%,-50%) scale(${s})`;stage.style.transform=v;stage.style.setProperty('--sc',v)}
-addEventListener('resize',fit);fit();
+addEventListener('resize',fit);fit();setTimeout(()=>document.body.classList.add('ready'),4000);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 /* ================= SETTINGS + LANGUAGE ================= */
@@ -729,7 +736,7 @@ const SP={rest(){},bleed(){},clear(){},place(){},brideWin(){},fs(){},antic(){},l
       const o=inst(D[s],521+r*CW+CW/2,205+i*CH+CH/2,.4,w?'win':'idle',true);if(win&&!w)o.sk.color.set(.33,.3,.4,1);cells.push(o);
       const im=document.querySelector(`#reels .cell[data-k="${r}-${i}"] img`);if(im)im.style.visibility='hidden'}))};
     SP.brideWin=()=>{if(BD.findAnimation('win')){bride.st.setAnimation(0,'win',false);bride.st.addAnimation(0,'idle',true,0)}};
-    SP.fs=on=>bride.sk.color.set(1,on?.6:1,on?.65:1,1);const logo=inst(LD,254,138,.26,'static',false);stage.classList.add('logoOn');const logoAt=(x,y,s)=>{logo.sk.x=x;logo.sk.y=1080-y;logo.sk.scaleX=logo.sk.scaleY=s};SP.logoIntro=()=>{logo.st.setAnimation(0,'intro',false);logo.st.addAnimation(0,'idle',true,0)};SP.logoCorner=()=>{stage.classList.remove('startLogo');logoAt(254,138,.26);SP.logoIntro()};if(!started){logoAt(960,360,.62);stage.classList.add('startLogo');SP.logoIntro()}SP.logoWin=on=>{if(on)logo.st.setAnimation(0,'win',true);else{logo.st.setAnimation(0,'idle',true)}};if(started)SP.logoCorner();SP.ok=true;
+    SP.fs=on=>bride.sk.color.set(1,on?.6:1,on?.65:1,1);const logo=inst(LD,254,138,.26,'static',false);stage.classList.add('logoOn');const logoAt=(x,y,s)=>{logo.sk.x=x;logo.sk.y=1080-y;logo.sk.scaleX=logo.sk.scaleY=s};SP.logoIntro=()=>{logo.st.setAnimation(0,'intro',false);logo.st.addAnimation(0,'idle',true,0)};SP.logoCorner=()=>{stage.classList.remove('startLogo');logoAt(254,138,.26);SP.logoIntro()};if(!started){logoAt(960,360,.62);stage.classList.add('startLogo');SP.logoIntro()}SP.logoWin=on=>{if(on)logo.st.setAnimation(0,'win',true);else{logo.st.setAnimation(0,'idle',true)}};if(started)SP.logoCorner();SP.ok=true;requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
     window.__bb=()=>{const o=new spine.Vector2(),s=new spine.Vector2();bride.sk.getBounds(o,s,[]);return[o.x,1080-o.y-s.y,s.x,s.y]};
     (function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;const all=stage.classList.contains('startLogo')?[logo]:[...cols,...cells,bride,logo];all.forEach(o=>{o.st.update(dt);o.st.apply(o.sk);o.sk.update(dt);o.sk.updateWorldTransform(spine.Physics.update)});draw(all);requestAnimationFrame(loop)})(last);
   }catch(e){console.warn('Spine failed, static art in use',e)}
