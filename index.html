@@ -250,6 +250,9 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:900;
           font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
           padding:4px 10px;border-radius:4px}
 .gc-badge.gold{background:var(--gold);color:#000}
+.gc-badge.soon{line-height:1.3;text-align:center}
+.gc.soon{cursor:default}
+.gc-name.soon-name:hover{color:#fff}
 .gc-badge.purple{background:var(--purple);color:#fff}
 .gc-badge.red{background:var(--red);color:#fff}
 .gc-badge:not(.gold):not(.purple):not(.red){background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(4px)}
@@ -682,6 +685,17 @@ footer{position:relative;overflow-x:clip;overflow-y:visible;background:var(--s1)
     </div>
   </div>
   <div class="games-grid" id="gamesGrid">
+    <div class="gc soon">
+      <div class="gc-img">
+        <img src="assets/goremet-jelly-lab.jpg" alt="Goremet: Jelly Lab — jelly horror slot game art by ZinZin Studios" loading="lazy">
+        <span class="gc-badge gold soon">Coming<br>Soon</span>
+        <div class="gc-foot">
+          <span class="gc-cat">slot</span>
+          <span class="gc-name soon-name">Goremet: Jelly Lab</span>
+        </div>
+      </div>
+    </div>
+
     <div class="gc" onclick="openModal(16)">
       <div class="gc-img">
         <img src="assets/say-her-name.jpg" alt="Say Her Name — horror streamer slot art by ZinZin Studios" loading="lazy">
@@ -1211,6 +1225,12 @@ window.addEventListener('scroll',()=>{
 // Games data
 const games=[
   {
+    id:17,name:"Goremet: Jelly Lab",slug:"goremet-jelly-lab",category:"slot",
+    image:"assets/goremet-jelly-lab.jpg",
+    comingSoon:true,
+    badge:"Coming<br>Soon",badgeClass:"gold soon"
+  },
+  {
     id:16,name:"Say Her Name",slug:"say-her-name",category:"slot",
     image:"assets/say-her-name.jpg",
     heroPos:"50% 30%",
@@ -1491,7 +1511,18 @@ const games=[
 function renderGames(filter){
   const grid=document.getElementById('gamesGrid');
   const list=filter==='all'?games:games.filter(g=>g.category===filter);
-  grid.innerHTML=list.map(g=>`
+  grid.innerHTML=list.map(g=>g.comingSoon?`
+    <div class="gc soon">
+      <div class="gc-img">
+        <img src="${g.image}" alt="${g.name} — ${g.category} game art by ZinZin Studios" loading="lazy">
+        <span class="gc-badge ${g.badgeClass||''}">${g.badge}</span>
+        <div class="gc-foot">
+          <span class="gc-cat">${g.category}</span>
+          <span class="gc-name soon-name">${g.name}</span>
+        </div>
+      </div>
+    </div>
+  `:`
     <div class="gc" onclick="openModal(${g.id})">
       <div class="gc-img">
         <img src="${g.image}" alt="${g.name} — ${g.category} game art by ZinZin Studios" loading="lazy">
